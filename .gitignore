@@ -43,6 +43,10 @@ tmp/
 temp/
 *.tmp
 
+# Harness runtime artifacts
+_workspace/
+_workspace_*/
+
 # Backup files
 *.bak
 *.backup

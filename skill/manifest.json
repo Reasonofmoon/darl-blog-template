@@ -1,0 +1,61 @@
+{
+  "name": "seo-blog-pipeline",
+  "displayName": "SEO Blog Pipeline (publish-ready)",
+  "version": "1.1.0",
+  "schemaVersion": 1,
+  "description": "SEO 블로그 기획→프롬프트→초안→SEO 검수→미리보기 승인→실제 게시→검증 파이프라인 하네스",
+  "license": "MIT",
+  "locale": ["ko", "en"],
+  "entrySkill": "SKILL.md",
+  "orchestratorSkill": "blogging-orchestrator",
+  "sourceRepo": {
+    "remote": "https://github.com/Reasonofmoon/darl-blog-template.git",
+    "harnessRoot": ".claude",
+    "skillPackageRoot": "skill"
+  },
+  "requires": {
+    "agentRuntime": ["claude-code", "grok-build", "codex", "cursor", "generic-agent"],
+    "tools": ["Read", "Write", "Edit", "Bash/Shell", "Agent/Subagent (optional)"],
+    "optionalTools": ["WebSearch", "gh", "git"],
+    "node": false,
+    "python": false,
+    "network": "optional (web research / platform open only)"
+  },
+  "installTargets": {
+    "claudeUserSkills": "~/.claude/skills/seo-blog-pipeline",
+    "claudeProject": "<project>/.claude/{agents,skills}",
+    "agentsUserSkills": "~/.agents/skills/seo-blog-pipeline",
+    "grokUserSkills": "~/.grok/skills/seo-blog-pipeline"
+  },
+  "agents": [
+    { "id": "content-planner", "file": "agents/content-planner.md", "skill": "content-plan" },
+    { "id": "prompt-engineer", "file": "agents/prompt-engineer.md", "skill": "blog-prompt-craft" },
+    { "id": "blog-writer", "file": "agents/blog-writer.md", "skill": "blog-draft" },
+    { "id": "seo-reviewer", "file": "agents/seo-reviewer.md", "skill": "seo-audit" },
+    { "id": "publisher", "file": "agents/publisher.md", "skill": "blog-publish" },
+    { "id": "publish-runner", "file": "agents/publish-runner.md", "skill": "blog-go-live" }
+  ],
+  "skills": [
+    "content-plan",
+    "blog-prompt-craft",
+    "blog-draft",
+    "seo-audit",
+    "blog-publish",
+    "blog-go-live",
+    "blogging-orchestrator"
+  ],
+  "channels": ["github", "velog", "tistory", "naver", "file", "multi"],
+  "workspace": {
+    "input": "_workspace/00_input/request.md",
+    "artifacts": "_workspace/{NN}_{agent}_{artifact}.md",
+    "output": "output/blog-{slug}/",
+    "gitignore": ["_workspace/", "_workspace_*/"]
+  },
+  "successStates": ["published", "verified"],
+  "nonSuccessTerminal": ["cancelled", "failed"],
+  "safety": {
+    "requireExplicitPublishConfirm": true,
+    "forbidPushWithoutConfirm": true,
+    "forbidLoggingSecrets": true
+  }
+}

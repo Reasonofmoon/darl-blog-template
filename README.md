@@ -24,6 +24,45 @@ SEO에 최적화된 블로그 글을 위한 프롬프트를 생성하고, 최신
 - API 키 테스트 기능
 - 다중 제공자 지원
 
+## 🧩 에이전트 스킬로 쓰기 (다른 로컬)
+
+이 저장소는 브라우저 앱 외에 **SEO 블로그 기획→작성→게시 파이프라인 하네스**를 포함합니다.  
+다른 PC·다른 프로젝트에서 에이전트 스킬로 설치할 수 있습니다.
+
+| 항목 | 경로 |
+|------|------|
+| **정본 스펙 (필독)** | [`skill/SPEC.md`](./skill/SPEC.md) |
+| 엔트리 스킬 | [`skill/SKILL.md`](./skill/SKILL.md) (`seo-blog-pipeline`) |
+| 매니페스트 | [`skill/manifest.json`](./skill/manifest.json) |
+| 레포 내 하네스 | [`.claude/`](./.claude/) |
+
+**Windows**
+
+```powershell
+git clone https://github.com/Reasonofmoon/darl-blog-template.git
+cd darl-blog-template
+.\skill\install.ps1 -Target all
+# 특정 프로젝트에 하네스만 복사:
+# .\skill\install.ps1 -ProjectPath C:\work\my-blog
+```
+
+**macOS / Linux**
+
+```bash
+git clone https://github.com/Reasonofmoon/darl-blog-template.git
+cd darl-blog-template
+chmod +x skill/install.sh skill/scripts/verify-install.sh
+./skill/install.sh
+```
+
+설치 후 에이전트에게 예:
+
+> `seo-blog-pipeline`으로 토익 RC 팁 글 써서 벨로그 게시까지
+
+상세 계약·스키마·호스트 연동·상태 머신은 **`skill/SPEC.md`** 를 따릅니다.
+
+---
+
 ## 🚀 시작하기
 
 ### 온라인에서 바로 사용

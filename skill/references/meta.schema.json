@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reasonofmoon.github.io/darl-blog-template/meta.schema.json",
+  "title": "seo-blog-pipeline output meta.json",
+  "type": "object",
+  "required": [
+    "slug",
+    "title",
+    "status",
+    "channel",
+    "created_at"
+  ],
+  "properties": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "title": { "type": "string", "minLength": 1 },
+    "meta_title": { "type": "string" },
+    "meta_description": { "type": "string" },
+    "primary_keyword": { "type": "string" },
+    "secondary_keywords": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "language": { "type": "string", "enum": ["ko", "en"] },
+    "content_type": {
+      "type": "string",
+      "enum": ["educational", "tips", "review", "story", "news", "comparison"]
+    },
+    "cta": { "type": "string" },
+    "verdict": { "type": "string", "enum": ["PASS", "FIX", "REDO"] },
+    "seo_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "status": {
+      "type": "string",
+      "enum": [
+        "packaged",
+        "preview_ready",
+        "awaiting_confirm",
+        "publishing",
+        "published",
+        "verified",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["github", "velog", "tistory", "naver", "file", "multi"]
+    },
+    "visibility": {
+      "type": "string",
+      "enum": ["public", "unlisted", "draft"]
+    },
+    "published_url": { "type": ["string", "null"] },
+    "published_at": { "type": ["string", "null"] },
+    "last_error": { "type": ["string", "null"] },
+    "created_at": { "type": "string" }
+  },
+  "additionalProperties": true
+}

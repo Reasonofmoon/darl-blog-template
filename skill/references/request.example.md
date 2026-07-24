@@ -1,0 +1,14 @@
+# Request
+- topic: 토익 RC 점수 올리는 5가지 방법
+- channel: velog
+- visibility: public
+- language: ko
+- content_type: tips
+- difficulty: intermediate
+- audience: 성인 학습자
+- length: medium
+- tone: friendly, practical
+- keywords: 토익, RC, 독해
+- auto_publish_after_preview: false
+- work_root:
+- notes: portable skill smoke test
