@@ -2,7 +2,15 @@
 class LLMService {
     constructor() {
         this.apiKeys = this.loadApiKeys();
-        this.selectedModel = localStorage.getItem(LLM_CONFIG.storageKeys.selectedModel) || LLM_CONFIG.defaultModel;
+        const savedModel = localStorage.getItem(LLM_CONFIG.storageKeys.selectedModel);
+        // Drop legacy model ids saved in localStorage after catalog updates
+        this.selectedModel =
+            savedModel && LLM_CONFIG.models[savedModel]
+                ? savedModel
+                : LLM_CONFIG.defaultModel;
+        if (savedModel && !LLM_CONFIG.models[savedModel]) {
+            localStorage.setItem(LLM_CONFIG.storageKeys.selectedModel, this.selectedModel);
+        }
         this.usageStats = {
             totalTokens: 0,
             totalCost: 0,
@@ -37,8 +45,12 @@ class LLMService {
         localStorage.setItem(LLM_CONFIG.storageKeys.selectedModel, modelId);
     }
 
-    // Get current model config
+    // Get current model config (fallback if catalog changed)
     getModelConfig() {
+        const config = LLM_CONFIG.models[this.selectedModel];
+        if (config) return config;
+        this.selectedModel = LLM_CONFIG.defaultModel;
+        localStorage.setItem(LLM_CONFIG.storageKeys.selectedModel, this.selectedModel);
         return LLM_CONFIG.models[this.selectedModel];
     }
 

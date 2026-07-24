@@ -11,7 +11,7 @@ AI로 블로그를 자동 생성하려면:
 
 1. **왼쪽 하단의 ⚙️ 버튼 클릭**
 2. **무료 Gemini API 키 발급받기** (추천):
-   - [Google AI Studio](https://makersuite.google.com/app/apikey) 접속
+   - [Google AI Studio](https://aistudio.google.com/apikey) 접속
    - Google 계정으로 로그인
    - "Create API Key" 클릭
    - 생성된 키를 복사하여 "Google AI API Key" 필드에 붙여넣기
@@ -33,13 +33,13 @@ AI로 블로그를 자동 생성하려면:
 ## 🎁 추천 설정
 
 ### 초보자용
-- **모델**: Gemini 2.0 Flash (무료)
+- **모델**: Gemini 3.6 Flash (기본 · Free tier 가능)
 - **콘텐츠 유형**: 교육/강좌형
 - **난이도**: 초급
 - **글 길이**: 중간
 
 ### 전문가용
-- **모델**: Claude 3.5 Sonnet or GPT-4o
+- **모델**: Claude Sonnet 5 / Opus 4.8 또는 GPT-5.6 Sol
 - **콘텐츠 유형**: 리뷰/분석형
 - **난이도**: 고급
 - **글 길이**: 긴 글
@@ -63,9 +63,10 @@ AI로 블로그를 자동 생성하려면:
 - ✅ FAQ 섹션 (선택)
 
 ### 3. 비용 절감
-무료 모델 사용:
-- **Gemini 2.0 Flash** - 빠르고 무료
-- **Gemini Exp 1206** - 고성능 무료
+- **Gemini 3.6 Flash / 3.5 Flash-Lite** — Free tier 또는 저단가
+- **GPT-5.6 Luna** — OpenAI 저비용 라인
+- **Claude Haiku 4.5** — 빠른·저렴한 Claude
+- 프롬프트만 생성하고 ChatGPT/Claude 웹에 붙여넣기 (API 키 불필요)
 
 ## ⚠️ 문제 해결
 
@@ -80,7 +81,7 @@ AI로 블로그를 자동 생성하려면:
 
 ### Q: 생성이 너무 느림
 **A**: 
-1. 빠른 모델 사용 (Gemini 2.0 Flash, GPT-4o Mini)
+1. 빠른·저비용 모델 사용 (Gemini 3.5 Flash-Lite, GPT-5.6 Luna, Claude Haiku 4.5)
 2. 글 길이를 "짧음"으로 설정
 3. 네트워크 연결 확인
 

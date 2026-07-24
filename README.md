@@ -12,10 +12,10 @@ SEO에 최적화된 블로그 글을 위한 프롬프트를 생성하고, 최신
 
 ### 2. **AI 직접 생성** ⚡ NEW!
 - 버튼 클릭 한 번으로 완성된 블로그 글 생성
-- 최신 AI 모델 지원:
-  - **Google Gemini** (2.0 Flash, 2.5 Pro, 1.5 Pro/Flash)
-  - **OpenAI GPT** (GPT-4o, GPT-4 Turbo, GPT-4o Mini)
-  - **Anthropic Claude** (3.5 Sonnet/Haiku, 3 Opus)
+- 최신 AI 모델 지원 (2026-07 기준, `config.js`):
+  - **Google Gemini** (3.6 Flash, 3.5 Flash / Flash-Lite, 3.1 Pro Preview, 2.5 Pro/Flash)
+  - **OpenAI** (GPT-5.6 Sol / Terra / Luna)
+  - **Anthropic Claude** (Sonnet 5, Haiku 4.5, Opus 4.8, Fable 5)
 - 실시간 진행 상황 표시
 - 토큰 사용량 및 비용 추적
 
@@ -96,16 +96,19 @@ chmod +x skill/install.sh skill/scripts/verify-install.sh
 
 AI로 블로그를 직접 생성하려면 API 키가 필요합니다:
 
-#### 1. Google Gemini (추천 - 무료 tier 제공)
-- [Google AI Studio](https://makersuite.google.com/app/apikey)에서 API 키 발급
-- 무료 모델: Gemini 2.0 Flash, Gemini Exp 1206
+#### 1. Google Gemini (추천 - Free tier 제공)
+- [Google AI Studio](https://aistudio.google.com/apikey)에서 API 키 발급
+- 기본 추천: **Gemini 3.6 Flash** (Free tier 사용 가능, 속도·품질 균형)
+- 기타: Gemini 3.5 Flash / Flash-Lite, Gemini 2.5 Pro
 
-#### 2. OpenAI GPT
+#### 2. OpenAI
 - [OpenAI Platform](https://platform.openai.com/api-keys)에서 API 키 발급
+- 모델: GPT-5.6 Sol (고성능), Terra (균형), Luna (저비용)
 - 비용: 사용량에 따라 과금
 
 #### 3. Anthropic Claude
 - [Anthropic Console](https://console.anthropic.com/)에서 API 키 발급
+- 모델: Claude Sonnet 5, Haiku 4.5, Opus 4.8, Fable 5
 - 비용: 사용량에 따라 과금
 
 ## 📖 사용 방법
@@ -142,21 +145,35 @@ AI로 블로그를 직접 생성하려면 API 키가 필요합니다:
 
 ## 💰 비용 정보
 
-### 무료 모델
-- **Gemini 2.0 Flash (Experimental)** - 완전 무료
-- **Gemini Exp 1206** - 완전 무료
+요금은 제공자 **Paid tier 표준 단가** 기준 (2026-07, 공식 문서).  
+Gemini 다수 모델은 **Free tier**에서 제한된 사용이 가능합니다. 최신 단가는 각사 가격 페이지를 확인하세요.
 
-### 유료 모델 (예상 비용 - 2024년 기준)
-| 모델 | Input ($/1M tokens) | Output ($/1M tokens) | 평균 블로그 비용 |
-|------|---------------------|----------------------|------------------|
-| Gemini 2.5 Pro | $1.25 | $5.00 | ~$0.01 |
-| Gemini 1.5 Flash | $0.075 | $0.30 | ~$0.0005 |
-| GPT-4o | $5.00 | $15.00 | ~$0.03 |
-| GPT-4o Mini | $0.15 | $0.60 | ~$0.001 |
-| Claude 3.5 Sonnet | $3.00 | $15.00 | ~$0.03 |
-| Claude 3.5 Haiku | $0.80 | $4.00 | ~$0.008 |
+### 추천 기본값
+- **기본 모델**: Gemini 3.6 Flash (`config.js` `defaultModel`)
+- **저비용**: Gemini 3.5 Flash-Lite / GPT-5.6 Luna / Claude Haiku 4.5
+- **고품질**: Gemini 3.1 Pro Preview / GPT-5.6 Sol / Claude Opus 4.8 · Fable 5
 
-*실제 비용은 생성하는 콘텐츠의 길이에 따라 다를 수 있습니다.*
+### 모델 단가 (Input / Output, $/1M tokens)
+
+| 모델 | Input | Output | 비고 |
+|------|------:|-------:|------|
+| Gemini 3.6 Flash | $1.50 | $7.50 | Free tier 있음 · 기본 추천 |
+| Gemini 3.5 Flash | $1.50 | $9.00 | Free tier 있음 |
+| Gemini 3.5 Flash-Lite | $0.30 | $2.50 | 고처리량·저비용 |
+| Gemini 3.1 Pro Preview | $2.00 | $12.00 | ≤200k 프롬프트 기준 · Paid |
+| Gemini 2.5 Pro | $1.25 | $10.00 | ≤200k 프롬프트 기준 |
+| Gemini 2.5 Flash | $0.30 | $2.50 | 2.5 세대 가성비 |
+| GPT-5.6 Sol | $5.00 | $30.00 | OpenAI 플래그십 |
+| GPT-5.6 Terra | $2.50 | $15.00 | 성능·비용 균형 |
+| GPT-5.6 Luna | $1.00 | $6.00 | 비용 민감 워크로드 |
+| Claude Sonnet 5 | $3.00 | $15.00 | 속도·지능 균형 (도입가 기간 있을 수 있음) |
+| Claude Haiku 4.5 | $1.00 | $5.00 | 가장 빠른 Claude |
+| Claude Opus 4.8 | $5.00 | $25.00 | 복잡한 작업 |
+| Claude Fable 5 | $10.00 | $50.00 | 최고 성능 라인 |
+
+*평균 블로그 1편 비용은 길이·모델에 따라 대략 $0.001–$0.05 수준일 수 있습니다. 앱의 비용 추정 UI를 참고하세요.*
+
+**제거된 레거시 (더 이상 카탈로그에 없음):** Gemini 1.5 / 2.0 exp, GPT-4 Turbo / 4o, Claude 3.x 등.
 
 ## 🎯 주요 활용 시나리오
 
@@ -226,9 +243,16 @@ AI로 블로그를 직접 생성하려면 API 키가 필요합니다:
 
 ## 🔄 업데이트 로그
 
+### v2.1 (2026-07-24)
+- 🤖 AI 모델 카탈로그 전면 갱신 (Gemini 3.x / GPT-5.6 / Claude 4–5 세대)
+- 🧹 레거시 모델 제거 (Gemini 1.5·2.0 exp, GPT-4o/Turbo, Claude 3.x)
+- 📌 기본 모델: `gemini-3.6-flash`
+- ♻️ localStorage에 남은 구 모델 ID 자동 폴백
+- 📚 README / QUICKSTART 비용·추천 모델 문서 동기화
+
 ### v2.0 (2025-11-25)
 - ✨ AI 직접 생성 기능 추가
-- 🤖 최신 AI 모델 11개 지원
+- 🤖 멀티 프로바이더 모델 지원
 - 💰 실시간 비용 추정 기능
 - 📊 토큰 사용량 추적
 - ⚙️ 설정 UI 및 API 키 관리
